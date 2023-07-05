@@ -10,9 +10,9 @@ This program allows the simulation of a disease through a population based on a 
 ## Configuration:
 
 `num_agents`
-The number of people in the simualted environment
+The number of people in the simualted environment \n
 `num_days`
-Simply the number of days the simulation will run for
+Simply the number of days the simulation will run for \n
 `infection_chance`
 The percentage chance of infection when susceptible and in the same location as an infectious person
 
