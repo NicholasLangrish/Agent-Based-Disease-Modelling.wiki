@@ -9,6 +9,10 @@ Necessary libraries:
 
 Configuration:
 
+`num_agents`
+The number of people in the simualted environment
 `num_days`
 Simply the number of days the simulation will run for
+`infection_chance`
+The percentage chance of infection when susceptible and in the same location as an infectious person
 
