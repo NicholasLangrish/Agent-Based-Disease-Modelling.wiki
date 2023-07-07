@@ -8,9 +8,9 @@ This program allows the simulation of a disease through a population based on a 
 * networkx
 
 ## Data output
-![](https://github.com/NicholasLangrish/Agent-Based-Disease-Modelling/blob/main/media/Both.png =250x250)
-![](https://github.com/NicholasLangrish/Agent-Based-Disease-Modelling/blob/main/media/Both2.png)
-![](https://github.com/NicholasLangrish/Agent-Based-Disease-Modelling/blob/main/media/Both3.png)
+<img src="https://github.com/NicholasLangrish/Agent-Based-Disease-Modelling/blob/main/media/Both.png" width="600">
+<img src="https://github.com/NicholasLangrish/Agent-Based-Disease-Modelling/blob/main/media/Both2.png" width="600">
+<img src="https://github.com/NicholasLangrish/Agent-Based-Disease-Modelling/blob/main/media/Both3.png" width="600">
 
 ## Configuration:
 
