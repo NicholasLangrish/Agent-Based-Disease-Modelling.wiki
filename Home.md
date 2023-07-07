@@ -7,6 +7,9 @@ This program allows the simulation of a disease through a population based on a 
 * matplotlib
 * networkx
 
+## Data output
+![](C:/Users/nickj/Both.png)
+
 ## Configuration:
 
 `num_agents`
