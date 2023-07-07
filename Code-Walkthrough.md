@@ -1,6 +1,5 @@
 ## init ## 
-`#Called upon instantiation of Agent, initilaises necessary attributes
-def __init__(self,id,status,age,home,work,exposed_time,infected_time,recovered_time,infection_multiplier):
+`def __init__(self,id,status,age,home,work,exposed_time,infected_time,recovered_time,infection_multiplier):
 
     global num_schools
 
@@ -14,7 +13,6 @@ def __init__(self,id,status,age,home,work,exposed_time,infected_time,recovered_t
     self.recovered_time=recovered_time
     self.infection_multiplier=infection_multiplier
 
-    #Assigns each person either a workplace as passed originally or a school location
     if self.age>=5 and self.age<18:
         self.work="S"+str(rn.randint(1,num_schools))
     else:
