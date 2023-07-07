@@ -1,6 +1,5 @@
 ## init ##
-`
-def init(self,id,status,age,home,work,exposed_time,infected_time,recovered_time,infection_multiplier):
+`   def __init__(self,id,status,age,home,work,exposed_time,infected_time,recovered_time,infection_multiplier):
 
     global num_schools
 
