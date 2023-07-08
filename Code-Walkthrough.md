@@ -59,3 +59,48 @@ Used to update `current_stage_time` when the status of the agent changes. Time f
 
 Calculates the current position of the agent. If hospitalised, the agent is always at the hospital, otherwise, a child is at school from 08:00 to 15:00 and an adult is at work from 09:00 to 17:00. The exception is if the population is in lockdown, during which all agents are at their home location.
 
+## updateStatus
+```
+def updateStatus(self,infected_locations,global_infection_chance):
+
+    global total_infected_per_location
+    global hospitalisation_edges
+    global school_edges
+    global hospitalisation_calculator
+    global death_calculator
+
+    if self.status=="S" and self.location in infected_locations:
+        if self.location[0]=="S" and rn.randint(1,100)<=global_infection_chance*self.infection_multiplier*2:
+            self.status="E"
+            self.setStageTime()
+        elif rn.randint(1,100)<=global_infection_chance*self.infection_multiplier:
+            self.status="E"
+            self.setStageTime()
+            school_edges.append(tuple([self.location,self.id]))
+    else:
+        self.current_stage_time-=1
+        #Updates the infected locations list with infected people
+        if self.status=="I" or self.status=="H":
+           if [self.location,self.id] not in total_infected_per_location:
+               total_infected_per_location.append([self.location,self.id])
+        if self.current_stage_time==0:
+            if self.status=="E":
+                if rn.randint(0,hospitalisation_calculator)<=self.age:
+                    self.status="H"
+                    hospitalisation_edges.append(tuple([self.location,"HOSPITAL"]))
+                    self.location="HOSPITAL"
+                else:
+                    self.status="I"
+            elif self.status=="H":
+                if rn.randint(1,death_calculator)<=3:
+                    self.status="D"
+                else:
+                    self.status="R"
+            elif self.status=="I":
+                self.status="R"
+            elif self.status=="R":
+                self.status="S"
+            self.setStageTime()
+```
+
+Called every hour. Standard calling reduces `current_stage_time` by 1. If `status` is "S", meaning susceptible, and the agent is in the same location as an infectious person, a random number is generated. If that number is less than or equal to the number calculated using the global infection chance multiplied by the personal infection chance, then they are exposed. If `current_stage_time` is 0, and `status` is "E", meaning exposed, a random number is calculated. If the generated number is less than or equal to `age`, the `status` goes to "H", else, it is "I". If the agent is hospitalised, they have a 3 in `death_calculator` chance of dying. Else, they recover. All other stages progress to the next natural stage.
